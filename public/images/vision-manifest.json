@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T12:49:09.890Z",
+  "assets": {
+    "/images/hero-booth.png": {
+      "path": "/images/hero-booth.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#030516",
+        "#020b25",
+        "#041737",
+        "#01132b",
+        "#022647"
+      ],
+      "contentDescription": "A close-up of a DJ controller at night: one hand adjusts a mixer fader while another rests nearby, knobs and illuminated pad LEDs glow in blue light.",
+      "subjectTags": [
+        "dj",
+        "mixer",
+        "night",
+        "hands",
+        "music",
+        "club"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T12:49:09.890Z",
+      "sourceEtag": "f5f77505a958ba7aed97b17b8621a9bd"
+    },
+    "/images/pricing-crate.png": {
+      "path": "/images/pricing-crate.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#365657",
+        "#142a2a",
+        "#003843",
+        "#0b1e22",
+        "#0b2428"
+      ],
+      "contentDescription": "A wooden crate filled with vinyl records on a red table, one sleeve reading 'Alan Stivell' visible, with handwritten price tags showing '1€' and '1/2 Preis'.",
+      "subjectTags": [
+        "vinyl",
+        "records",
+        "crate",
+        "market",
+        "music",
+        "price-tags"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T12:49:09.890Z",
+      "sourceEtag": "68696169f9598b6038147da993832046"
+    },
+    "/images/studio-desk.png": {
+      "path": "/images/studio-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#3c3936",
+        "#2a241c",
+        "#2c2826",
+        "#19120c",
+        "#a7a49d"
+      ],
+      "contentDescription": "A dimly lit room with a MIDI keyboard on an X-stand, a Traktor DJ controller and white headphones resting on it, acoustic foam panel on the wall.",
+      "subjectTags": [
+        "studio",
+        "midi-keyboard",
+        "dj-controller",
+        "headphones",
+        "home-studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T12:49:09.890Z",
+      "sourceEtag": "cbef9a0c414560fc88afa80b788a3dee"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T12:49:09.890Z"
+  }
+}

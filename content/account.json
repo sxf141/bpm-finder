@@ -1,0 +1,40 @@
+{
+  "title": "BPM Finder 查下这个词 — 我的账户",
+  "description": "登录后管理订阅和批量分析记录。免费在线测 bpm 不需要登录，文件不上传，结果先在页面完整展示。",
+  "h1": "我的账户",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "使用 Google 登录",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "signin",
+      "title": "登录做什么",
+      "body": "免费在线测 bpm 不需要登录：拖入文件，浏览器本地分析，结果先在页面完整展示。登录只为你保存批量分析记录，并让你在任何设备上管理订阅。"
+    },
+    {
+      "id": "subscription",
+      "title": "订阅管理",
+      "body": "登录后可以在这里查看当前方案、切换月付或年付、升级到更多批量额度，或取消订阅。价格、各方案的批量文件数和试用规则都在[定价页](/pricing/)，取消后的服务期规则见[退款政策](/refund/)。"
+    },
+    {
+      "id": "batch-records",
+      "title": "批量记录",
+      "body": "你在专业或工作室方案里做的批量分析会按文件保存为记录，每条包含 BPM 数值、置信度和 camelot 调号。置信度低于 0.7 的记录会标出，提醒你手动打拍核对；这也让 bpm 检测精度在你自己的曲库上可以被复查，而不是只看到一个大数。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "我的账户",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder 查下这个词"
+    }
+  }
+}

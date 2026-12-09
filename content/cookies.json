@@ -1,0 +1,43 @@
+{
+  "title": "BPM Finder 查下这个词 — Cookie 说明",
+  "description": "本站如何在浏览器里使用 Cookie：只保留登录会话等必需 Cookie，无广告追踪；音频分析在本地完成，不上传音频。",
+  "h1": "Cookie 说明",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "no-audio-cookies",
+      "title": "音频分析不留 Cookie",
+      "body": "本站测 BPM 和调性的分析在浏览器本地完成，音频文件不上传服务器，因此不存在和音频内容相关的 Cookie。你拖入的文件、算出的 BPM、置信度和 camelot 调号都留在你的设备上。"
+    },
+    {
+      "id": "essential",
+      "title": "必需的 Cookie",
+      "body": "登录后，站点会保存一个登录会话 Cookie，用来在你再次访问时识别你的账户，并显示你当前的订阅状态。没有它，批量记录和订阅管理无法在多台设备间保持一致。",
+      "items": [
+        {
+          "title": "登录会话",
+          "body": "保存你已登录的状态，删除后需要重新登录，但不影响本地测 BPM 的使用。"
+        },
+        {
+          "title": "订阅状态",
+          "body": "记录你当前方案，用于在结果页显示你可用的批量文件数上限。"
+        }
+      ]
+    },
+    {
+      "id": "no-tracking",
+      "title": "没有广告和追踪 Cookie",
+      "body": "本站不使用广告 Cookie，也不接入第三方行为分析，因此不会在其他网站追踪你。如需彻底清理，删除浏览器里本站的 Cookie 即可，测 BPM 功能本身不受影响。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie 说明",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder 查下这个词"
+    }
+  }
+}

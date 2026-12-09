@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/hero-booth.png",
+    "/images/pricing-crate.png",
+    "/images/studio-desk.png",
+    "/images/vision-manifest.json",
+    "/images/entities/largo.svg",
+    "/images/entities/allegro.svg",
+    "/images/entities/pricing-batch-limits.svg",
+    "/images/entities/pricing-core-output.svg",
+    "/images/entities/pricing-key-output.svg",
+    "/images/entities/pricing-billing.svg"
+  ],
+  "missing": []
+}
