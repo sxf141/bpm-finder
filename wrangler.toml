@@ -22,6 +22,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-935d1ee9-f80-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_935d1ee9-f80"
+PAYMENT_PROVIDER = "waffo"
 
 [env.preview]
 name = "shipsite-site-prj-935d1ee9-f80-bpm-finder-preview"
@@ -48,6 +49,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-935d1ee9-f80-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_935d1ee9-f80"
+PAYMENT_PROVIDER = "waffo"
 
 [env.production]
 name = "shipsite-site-prj_935d1ee9-f80"
@@ -74,3 +76,4 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-935d1ee9-f80-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_935d1ee9-f80"
+PAYMENT_PROVIDER = "waffo"

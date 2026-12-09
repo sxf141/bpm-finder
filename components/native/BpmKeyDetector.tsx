@@ -345,7 +345,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
   );
 
   return (
-    <div className="bkd" data-state={state} id="tool">
+    <div className="bkd" data-state={state} id="tool" data-capability="bpm-key-detector">
       <div
         className={`dropzone${dragOver ? " is-over" : ""}`}
         onClick={() => inputRef.current?.click()}
