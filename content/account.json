@@ -3,14 +3,7 @@
   "description": "登录后管理订阅和批量分析记录。免费在线测 bpm 不需要登录，文件不上传，结果先在页面完整展示。",
   "h1": "我的账户",
   "heroText": "",
-  "ctas": [
-    {
-      "label": "使用 Google 登录",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "signin",

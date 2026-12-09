@@ -47,3 +47,49 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* ---- The site's own page styles (BPM Finder, dark console look) ---- */
+
+/* Skip link: off-screen until focused. */
+.skip-link{position:absolute;left:16px;top:-48px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 18px;border-radius:var(--radius-inner);font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px}
+
+/* Brand mark in the header. */
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:700;text-decoration:none;white-space:nowrap}
+.brand img{display:block;width:30px;height:30px}
+.brand:hover{color:var(--accent)}
+
+/* First screen: headline left, the tool as the page's subject. */
+.hero-row-section{padding:56px 0 8px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.hero h1{font-size:clamp(38px,5vw,64px);max-width:16em}
+.hero p{margin:16px 0 0;color:var(--text-quiet);font-size:18px;max-width:38em}
+
+/* The tool sits in one bounded card of its own. */
+.tool-wrap{margin:24px 0 56px}
+
+/* Section lists and steps. */
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline}
+.steps li::before{content:counter(step);font-family:'Big Shoulders Display','Noto Sans SC',sans-serif;font-weight:700;font-size:24px;color:var(--accent)}
+.step-title{font-weight:700;display:block}
+.step-body{color:var(--text-quiet)}
+.points{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.points li{padding-left:18px;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:3px;background:var(--accent)}
+
+/* Tables: scroll inside their own box on narrow screens. */
+.table-figure{margin:24px 0 0}
+.table-scroll{overflow-x:auto;border:1px solid var(--edge-dim);border-radius:var(--radius-inner)}
+.table-scroll table{min-width:520px}
+.quiet{color:var(--text-quiet);font-size:14px;margin:0 0 8px}
+
+/* FAQ. */
+.faq{margin:24px 0 0;display:grid;gap:8px}
+.faq-item{padding:14px 0;border-top:1px solid var(--edge-dim)}
+.faq-item:first-child{border-top:none}
+.faq-item dt{font-weight:700}
+.faq-item dd{margin:8px 0 0;color:var(--text-quiet)}
+
+/* Reading measure for body copy inside sections. */
+.ss-section p{max-width:var(--measure)}

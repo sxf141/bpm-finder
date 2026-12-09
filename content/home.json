@@ -1,7 +1,7 @@
 {
   "title": "BPM Finder — 免费在线测 BPM 和调性，文件不上传",
   "description": "免费在线 BPM Finder：把 mp3、wav、flac 拖进浏览器就能测出每首歌的 BPM 和调性。半速倍速自动消歧，带置信度，全程本地分析，文件不上传。",
-  "h1": "免费在线 BPM Finder：测 BPM 和调性，文件不上传",
+  "h1": "BPM Finder 查下这个词：免费在线测 BPM 和调性，文件不上传",
   "heroText": "把一首或多首 mp3、wav、flac 拖进下面的工具，几秒内拿到每首歌的 BPM（保留小数）、调性/Camelot 调号、半速倍速判定和置信度。分析在你的浏览器里本地完成，音频不上传、不用注册账号，结果先完整显示在页面上。",
   "ctas": [
     {
