@@ -1,5 +1,6 @@
 "use client";
 
+import { reportEvent } from "@/lib/measurement";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { tpl } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -290,6 +291,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
 
   const run = useCallback(async () => {
     if (!files.length || state === "working") return;
+    reportEvent("task_start", {files: files.length});
     setState("working");
     setProgress(0);
     setResults([]);
@@ -312,7 +314,9 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     const secs = ((Date.now() - startRef.current) / 1000).toFixed(1);
     setElapsed(tpl(s.elapsed, { s: secs }));
     setStage("");
-    setState(out.some((r) => r.ok) ? "success" : "error");
+    const completed = out.filter(r => r.ok).length;
+    if (completed) reportEvent("task_complete", {files: completed});
+    setState(completed ? "success" : "error");
   }, [files, state, s]);
 
   const copyOne = async (r: Result) => {
@@ -321,6 +325,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     const text = `${r.name}: ${a.bpm.toFixed(1)} BPM · ${a.octave === "half" ? s.octaveHalf : a.octave === "double" ? s.octaveDouble : s.octaveNormal} · ${s.keyLabel} ${a.key} (${a.camelot}) · ${s.confidence} ${a.confidence.toFixed(2)}`;
     try {
       await navigator.clipboard.writeText(text);
+      reportEvent("export", {format: "clipboard"});
       setCopiedId(r.id);
       setTimeout(() => setCopiedId(null), 1500);
     } catch {
@@ -349,6 +354,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     a.href = url;
     a.download = "bpm-key-results.csv";
     a.click();
+    reportEvent("export", {format: "csv"});
     URL.revokeObjectURL(url);
   };
 

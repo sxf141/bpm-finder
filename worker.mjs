@@ -113,6 +113,10 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
+  async scheduled(_controller, env) {
+    const cutoff = new Date(Date.now() - 90 * 86400000).toISOString();
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+  },
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });

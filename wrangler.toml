@@ -28,6 +28,14 @@ PAYMENT_PROVIDER = "waffo"
 name = "shipsite-site-prj-935d1ee9-f80-bpm-finder-preview"
 workers_dev = true
 
+[env.preview.triggers]
+crons = ["12 3 * * *"]
+
+[[env.preview.ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "93280"
+simple = { limit = 120, period = 60 }
+
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "bpm-finder-preview"
@@ -54,6 +62,14 @@ PAYMENT_PROVIDER = "waffo"
 [env.production]
 name = "shipsite-site-prj_935d1ee9-f80"
 workers_dev = true
+
+[env.production.triggers]
+crons = ["12 3 * * *"]
+
+[[env.production.ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "93281"
+simple = { limit = 120, period = 60 }
 
 [[env.production.d1_databases]]
 binding = "DB"

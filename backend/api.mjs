@@ -1,3 +1,4 @@
+import { collectEvent } from "./events.mjs";
 // BPM Finder's API: sign-in (Google OAuth), payments (Waffo), the pricing contract and the contact form.
 // Every route answers JSON under /api/*; errors are JSON with an `error` key, never HTML.
 // Free-first launch (build check, 2026-12-10): no sign-in or checkout control is shown anywhere while
@@ -263,6 +264,7 @@ export async function handleApiRequest(request, env) {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request.headers.get("Origin")) });
   try {
+    if (url.pathname === "/api/_site/events") return await collectEvent(request, env);
     if (url.pathname === "/api/_site/contact") return await handleContact(request, env);
     if (url.pathname === "/api/pay/webhook") return await handlePay("webhook", request, env); // no CORS: provider only
     if (url.pathname === "/api/auth/me") return await withCors(handleMe(request, env), request.headers.get("Origin"));
