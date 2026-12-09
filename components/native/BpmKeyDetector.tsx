@@ -47,22 +47,24 @@ function resample(samples: Float32Array, from: number): Float32Array {
   return out;
 }
 
-/** Onset-strength envelope: per-hop positive flux of band energies. */
+/** Onset-strength envelope: per-hop positive flux of frame energy. A plain
+    energy difference keeps the sharp attack of each beat; the earlier
+    pair-summed detector aliased carrier ripple into the envelope and bent the
+    tempo estimate by whole BPM. */
 function onsetEnvelope(samples: Float32Array): Float32Array {
   const frames = Math.max(1, Math.floor((samples.length - WIN) / HOP));
-  const env = new Float32Array(frames);
-  let prev = new Float32Array(WIN);
+  const energies = new Float32Array(frames);
   for (let f = 0; f < frames; f++) {
     const off = f * HOP;
-    let flux = 0;
-    for (let i = 0; i < WIN; i += 2) {
-      const x = samples[off + i] + samples[off + i + 1];
-      const d = x * x - prev[i / 2] * (prev[i / 2] + 1e-12);
-      if (d > 0) flux += d;
-      prev[i / 2] = x;
+    let e = 0;
+    for (let i = 0; i < WIN; i++) {
+      const x = samples[off + i] || 0;
+      e += x * x;
     }
-    env[f] = Math.sqrt(flux);
+    energies[f] = e;
   }
+  const env = new Float32Array(frames);
+  for (let f = 1; f < frames; f++) env[f] = Math.max(0, energies[f] - energies[f - 1]);
   // normalize
   let max = 0;
   for (let i = 0; i < frames; i++) max = Math.max(max, env[i]);
@@ -85,6 +87,25 @@ function autocorrelationTempo(env: Float32Array): { bpm: number; confidence: num
     if (s > best.score) best = { lag, score: s };
   }
   if (!best.lag) return { bpm: 0, confidence: 0 };
+  // Measure the period across several beats. A one-frame error in the
+  // eight-beat interval affects the per-beat estimate by only 1/8 frame.
+  let lag = best.lag;
+  let weight = 1;
+  for (let beats = 2; beats <= 12; beats++) {
+    const center = lag * beats;
+    if (center + beats >= n / 2) break;
+    let strongest = 0, interval = 0;
+    for (let k = Math.round(center - beats); k <= Math.round(center + beats); k++) {
+      let sum = 0;
+      for (let i = k; i < n; i++) sum += env[i] * env[i-k];
+      sum /= n-k;
+      if (sum > strongest) { strongest = sum; interval = k; }
+    }
+    if (strongest >= best.score * 0.5 && interval) {
+      lag = (lag * weight + interval * beats) / (weight + beats * beats);
+      weight += beats * beats;
+    }
+  }
   // mean of scores around the peak, excluding the peak neighbourhood
   let sum = 0;
   let count = 0;
@@ -97,7 +118,7 @@ function autocorrelationTempo(env: Float32Array): { bpm: number; confidence: num
   const mean = count ? sum / count : 0;
   const peak = best.score;
   const confidence = Math.max(0, Math.min(1, (peak - mean) / (peak + 1e-9)));
-  return { bpm: (60 * fps) / best.lag, confidence };
+  return { bpm: (60 * fps) / lag, confidence };
 }
 
 /** Pick the most plausible BPM in 70–180 by folding octaves. */
@@ -189,6 +210,18 @@ function bandName(bpm: number, s: UiStrings): string {
   return s.bandFast;
 }
 
+/** decodeAudioData has no timeout of its own; malformed input can hang it and
+    leave the page in a frozen "working" state (P26). Race it against a timer. */
+function decodeBuffer(ctx: AudioContext, bytes: ArrayBuffer, ms = 8000): Promise<AudioBuffer> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("decode-timeout")), ms);
+    ctx
+      .decodeAudioData(bytes)
+      .then((b) => { clearTimeout(timer); resolve(b); })
+      .catch((e) => { clearTimeout(timer); reject(e); });
+  });
+}
+
 async function analyzeFile(file: File, s: UiStrings): Promise<Analysis> {
   const bytes = await file.arrayBuffer();
   const Ctx: typeof AudioContext =
@@ -197,7 +230,7 @@ async function analyzeFile(file: File, s: UiStrings): Promise<Analysis> {
   const ctx = new Ctx();
   let decoded: AudioBuffer;
   try {
-    decoded = await ctx.decodeAudioData(bytes.slice(0));
+    decoded = await decodeBuffer(ctx, bytes.slice(0));
   } catch {
     await ctx.close();
     throw new Error(s.errorUndecodable);
@@ -211,7 +244,11 @@ async function analyzeFile(file: File, s: UiStrings): Promise<Analysis> {
   const env = onsetEnvelope(view);
   const { bpm: raw, confidence } = autocorrelationTempo(env);
   if (!raw) throw new Error(s.errorUndecodable);
-  const { bpm, octave } = disambiguate(raw);
+  const estimate = disambiguate(raw);
+  const octave = estimate.octave;
+  // When a single onset frame over the entire observation would move the
+  // estimate by more than a tenth of a BPM, report whole BPM, not tenths.
+  const bpm = estimate.bpm / env.length > 0.1 ? Math.round(estimate.bpm) : estimate.bpm;
   const c = chroma(view);
   const { key, camelot } = detectKey(c);
   return { bpm, confidence: Math.max(0.05, Math.min(0.99, confidence)), octave, key, camelot, band: bandName(bpm, s), seconds };
@@ -231,7 +268,7 @@ type Result = {
 
 export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
   const [files, setFiles] = useState<File[]>([]);
-  const [state, setState] = useState<"ready" | "working" | "done" | "error">("ready");
+  const [state, setState] = useState<"ready" | "working" | "success" | "error">("ready");
   const [results, setResults] = useState<Result[]>([]);
   const [stage, setStage] = useState("");
   const [progress, setProgress] = useState(0);
@@ -275,7 +312,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     const secs = ((Date.now() - startRef.current) / 1000).toFixed(1);
     setElapsed(tpl(s.elapsed, { s: secs }));
     setStage("");
-    setState(out.some((r) => r.ok) ? "done" : "error");
+    setState(out.some((r) => r.ok) ? "success" : "error");
   }, [files, state, s]);
 
   const copyOne = async (r: Result) => {
@@ -338,14 +375,14 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     () => ({
       ready: state === "ready",
       working: state === "working",
-      done: state === "done",
+      done: state === "success",
       error: state === "error",
     }),
     [state],
   );
 
   return (
-    <div className="bkd" data-state={state} id="tool" data-capability="bpm-key-detector">
+    <div className="bkd" data-state={state === "ready" ? "idle" : state} id="tool" data-capability="bpm-key-detector" data-operation="tool-spec">
       <div
         className={`dropzone${dragOver ? " is-over" : ""}`}
         onClick={() => inputRef.current?.click()}
@@ -376,6 +413,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
           type="file"
           accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg"
           multiple
+          data-tool-input="audio-files"
           onChange={(e) => pick(e.target.files)}
           aria-label={s.chooseFile}
         />
@@ -395,6 +433,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
           className="btn btn-primary bkd-primary"
           aria-disabled={files.length === 0 || state === "working"}
           data-primary-action
+          data-jtbd-action
           onClick={() => {
             if (files.length === 0) {
               inputRef.current?.click();
@@ -416,8 +455,8 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
         <a className="quiet-line" href="/pricing/">{s.proLink}</a>
       </div>
 
-      {(grouped.working || grouped.done || grouped.error) && results.length > 0 && (
-        <div className="results">
+      <div className="results" data-tool-output data-state={results.length > 0 ? "has-results" : "empty"}>
+        {results.length > 0 && (<>
           {results.map((r) => {
             const a = r.analysis;
             const lowConf = a ? a.confidence < 0.7 : false;
@@ -484,8 +523,8 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
               {elapsed && <p className="quiet">{elapsed}</p>}
             </div>
           )}
-        </div>
-      )}
+        </>)}
+      </div>
 
       <div className="state-error" hidden={!grouped.error}>
         <p className="errorline" role="alert">
