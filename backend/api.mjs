@@ -199,14 +199,13 @@ async function handlePay(route, request, env) {
 
   if (route === "plan") return handlePlan(env);
 
-  if (!payReady(env, isTest)) return errorJson("payment_not_connected", 503);
-
   if (route === "checkout") {
     const tierId = url.searchParams.get("plan");
     const period = url.searchParams.get("period") === "annual" ? "annual" : "monthly";
     if (!["pro", "studio"].includes(tierId ?? "")) return errorJson("invalid_plan", 400);
     const plan = await env.DB.prepare("SELECT * FROM shipsite_plans WHERE id = ?").bind(tierId).first();
     if (!plan) return errorJson("invalid_plan", 400);
+    if (!payReady(env, isTest)) return errorJson("payment_not_connected", 503);
     // TODO(owner keys): replace with the real Waffo hosted-checkout call once the live keys are on the
     // Worker (owner-accounts.md). Until then the checkout answers an explicit error rather than a fake page.
     return errorJson("checkout_unavailable", 503);

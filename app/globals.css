@@ -80,7 +80,7 @@
 
 /* Tables: scroll inside their own box on narrow screens. */
 .table-figure{margin:24px 0 0}
-.table-scroll{overflow-x:auto;border:1px solid var(--edge-dim);border-radius:var(--radius-inner)}
+.table-scroll{overflow-x:auto;border:1px solid var(--edge-dim);border-radius:var(--radius-inner);padding:4px 0}
 .table-scroll table{min-width:520px}
 .quiet{color:var(--text-quiet);font-size:14px;margin:0 0 8px}
 
