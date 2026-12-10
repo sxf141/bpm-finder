@@ -25,6 +25,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         <PageHead content={content} />
         {formSection}
         {rest}
+        <p className="container quiet">内容更新：<time dateTime={route.lastModified}>{route.lastModified}</time></p>
       </main>
       <SiteFooter config={config} />
     </>

@@ -1,5 +1,4 @@
 {
-  "analyticsTags": {"ga4": "G-Z9K9RL3BBF"},
   "title": "BPM Finder 查下这个词 — 免费在线测 BPM 和调性",
   "description": "在浏览器本地免费检测音频的 BPM 和调性：拖入文件立即得到小数精度、置信度与半速/倍速消歧的结果，音频不上传；专业版解锁批量、CSV/JSON 导出与标签写回。",
   "brandName": "BPM Finder 查下这个词",
@@ -43,13 +42,13 @@
       "copyContractRef": "copy:9560e25b1349c6fa6478d63bbecf0508c53a08770c9ce66cb2c2314b19dcdc39",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "BPM Finder 定价 — 免费测 BPM 和调性，专业版解锁批量",
-      "description": "免费版在浏览器内测 BPM 和调性，文件不上传。专业版 $4.99/月起，工作室版解锁单次 1000 个文件的批量 bpm 分析。新客试用 3 天，随时取消。",
+      "title": "BPM Finder 价格 — 免费版与批量分析方案",
+      "description": "免费版在浏览器内检测 BPM 和调性，无需注册。比较专业版与工作室版的计划价格和批量上限；付费方案尚未开放。",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "定价",
@@ -72,7 +71,7 @@
       "copyContractRef": "copy:4e6829be69da67343b060642a347ccf4082362fe635284d244f9417dd513aee9",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/contact/",
@@ -100,7 +99,7 @@
       "copyContractRef": "copy:ff39560a8ea5f4e44c4369f21702d505a61ce2369efeacbeb6f72ca471e2815f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/privacy/",
@@ -212,7 +211,29 @@
       "copyContractRef": "copy:c30ec29fbece7b2201ac990b3865441be30eee6fa4ebef5c17ec8e4d563c5535",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/tap-tempo/",
+      "contentKey": "tap-tempo",
+      "title": "在线手动打拍器：按空格或点按测 BPM | BPM Finder",
+      "description": "跟着音乐按空格键或点按打拍区，用相邻两拍的间隔估算速度，随时重新开始。",
+      "index": true,
+      "canonical": "/tap-tempo/",
+      "navLabel": "手动打拍测 BPM",
+      "indexPolicy": "index",
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/accuracy/",
+      "contentKey": "accuracy",
+      "title": "BPM 检测精度指南：分清半速、倍速与变速 | BPM Finder",
+      "description": "读懂 70 与 140 BPM 的关系，在鼓点稳定的段落手动核对速度，并判断何时需要分段记速。",
+      "index": true,
+      "canonical": "/accuracy/",
+      "navLabel": "BPM 检测精度指南",
+      "indexPolicy": "index",
+      "lastModified": "2026-12-10"
     }
   ],
   "nav": [
@@ -1247,6 +1268,10 @@
           "href": "/"
         },
         {
+          "label": "在线手动打拍",
+          "href": "/tap-tempo/"
+        },
+        {
           "label": "定价",
           "href": "/pricing/"
         }
@@ -1255,6 +1280,10 @@
     {
       "title": "支持",
       "links": [
+        {
+          "label": "节拍检测精度指南",
+          "href": "/accuracy/"
+        },
         {
           "label": "联系我们",
           "href": "/contact/"
@@ -1290,5 +1319,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-Z9K9RL3BBF"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { reportEvent } from "@/lib/measurement";
+import { tempoFromPeriod } from "@/lib/tempo";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { tpl } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -119,7 +120,7 @@ function autocorrelationTempo(env: Float32Array): { bpm: number; confidence: num
   const mean = count ? sum / count : 0;
   const peak = best.score;
   const confidence = Math.max(0, Math.min(1, (peak - mean) / (peak + 1e-9)));
-  return { bpm: (60 * fps) / lag, confidence };
+  return { bpm: tempoFromPeriod(lag, fps), confidence };
 }
 
 /** Pick the most plausible BPM in 70–180 by folding octaves. */

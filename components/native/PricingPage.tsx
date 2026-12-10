@@ -8,7 +8,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const sections = content.sections ?? [];
   const byId = new Map(sections.map((s) => [s.id, s]));
   const plans = byId.get("plans");
-  const rest = sections.filter((s) => s.id !== "plans");
+  const rest = sections.filter((s) => !["plans", "cta", "faq"].includes(s.id));
 
   return (
     <>

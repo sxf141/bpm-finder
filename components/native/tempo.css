@@ -1,0 +1,8 @@
+.tempo-page {max-width:62rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+.tempo-page .ss-section {padding-block:clamp(1.5rem,4vw,3rem)}
+.tempo-page .ss-head h2 {font-size:clamp(1.45rem,3vw,2rem)}
+.tempo-page .ss-flow p {max-width:40em;line-height:1.85}
+.tap-console {width:min(100%,38rem);background:#1d2f2a;border:1px solid #64776e;border-radius:.65rem;padding:clamp(1rem,3vw,2rem);display:grid;gap:1rem;border-top:4px solid #ffb454}
+.tap-console output {font-size:clamp(1.65rem,4vw,3rem);font-weight:700;font-variant-numeric:tabular-nums}
+.tap-pad {min-height:5rem;touch-action:manipulation}
+.tap-meta {display:flex;align-items:center;justify-content:space-between;gap:.6rem}
