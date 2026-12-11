@@ -1,6 +1,6 @@
 "use client";
 
-import { reportEvent } from "@/lib/measurement";
+import { track } from "@/lib/shipsite-events";
 import { tempoFromPeriod } from "@/lib/tempo";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { tpl } from "@/lib/ui-strings";
@@ -312,7 +312,8 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
 
   const run = useCallback(async () => {
     if (!files.length || state === "working") return;
-    reportEvent("task_start", {files: files.length});
+    const attempt_id = crypto.randomUUID();
+    track("task_start", {attempt_id, tool: "bpm-key-detector", files: files.length});
     setState("working");
     setProgress(0);
     setResults([]);
@@ -336,7 +337,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     setElapsed(tpl(s.elapsed, { s: secs }));
     setStage("");
     const completed = out.filter(r => r.ok).length;
-    if (completed) reportEvent("task_complete", {files: completed});
+    if (completed) track("task_complete", {attempt_id, tool: "bpm-key-detector", files: completed});
     setState(completed ? "success" : "error");
   }, [files, state, s]);
 
@@ -346,7 +347,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     const text = `${r.name}: ${a.bpm.toFixed(1)} BPM · ${a.octave === "half" ? s.octaveHalf : a.octave === "double" ? s.octaveDouble : s.octaveNormal} · ${s.keyLabel} ${a.key} (${a.camelot}) · ${s.confidence} ${a.confidence.toFixed(2)}`;
     try {
       await navigator.clipboard.writeText(text);
-      reportEvent("export", {format: "clipboard"});
+      track("export", {format: "clipboard"});
       setCopiedId(r.id);
       setTimeout(() => setCopiedId(null), 1500);
     } catch {
@@ -375,7 +376,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     a.href = url;
     a.download = "bpm-key-results.csv";
     a.click();
-    reportEvent("export", {format: "csv"});
+    track("export", {format: "csv"});
     URL.revokeObjectURL(url);
   };
 
