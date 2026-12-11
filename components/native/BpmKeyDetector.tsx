@@ -89,22 +89,27 @@ function autocorrelationTempo(env: Float32Array): { bpm: number; confidence: num
     if (s > best.score) best = { lag, score: s };
   }
   if (!best.lag) return { bpm: 0, confidence: 0 };
-  // Measure the period across several beats. A one-frame error in the
-  // eight-beat interval affects the per-beat estimate by only 1/8 frame.
-  let lag = best.lag;
+  // Measure the period across several beats. The ACF peak falls between
+  // integer frames, so refine it with parabolic interpolation first: at this
+  // frame rate one frame of period error is about 0.35 BPM at 120, which
+  // integer lags alone cannot resolve. Each beat multiple's peak is refined
+  // the same way before it is averaged in, weighted by beats².
+  let T = parabolicLag(scores, best.lag);
   let weight = 1;
   for (let beats = 2; beats <= 12; beats++) {
-    const center = lag * beats;
+    const center = T * beats;
     if (center + beats >= n / 2) break;
     let strongest = 0, interval = 0;
-    for (let k = Math.round(center - beats); k <= Math.round(center + beats); k++) {
+    const lo = Math.max(minLag, Math.round(center - beats));
+    const hi = Math.min(maxLag, Math.round(center + beats));
+    for (let k = lo; k <= hi; k++) {
       let sum = 0;
       for (let i = k; i < n; i++) sum += env[i] * env[i-k];
       sum /= n-k;
       if (sum > strongest) { strongest = sum; interval = k; }
     }
     if (strongest >= best.score * 0.5 && interval) {
-      lag = (lag * weight + interval * beats) / (weight + beats * beats);
+      T = (T * weight + (parabolicLag(scores, interval) / beats) * beats * beats) / (weight + beats * beats);
       weight += beats * beats;
     }
   }
@@ -120,7 +125,22 @@ function autocorrelationTempo(env: Float32Array): { bpm: number; confidence: num
   const mean = count ? sum / count : 0;
   const peak = best.score;
   const confidence = Math.max(0, Math.min(1, (peak - mean) / (peak + 1e-9)));
-  return { bpm: tempoFromPeriod(lag, fps), confidence };
+  return { bpm: tempoFromPeriod(T, fps), confidence };
+}
+
+/** Parabolic interpolation over the ACF around lag k: the correlation peak
+    falls between integer frames, so this gives the period to a fraction of a
+    frame. Falls back to k when the vertex is outside [k-0.5, k+0.5] or the
+    neighbours are outside the searched range. */
+function parabolicLag(scores: { lag: number; score: number }[], k: number): number {
+  const at = (l: number) => scores.find((s) => s.lag === l)?.score;
+  const y0 = at(k - 1), y1 = at(k), y2 = at(k + 1);
+  if (y0 === undefined || y1 === undefined || y2 === undefined) return k;
+  const denom = y0 - 2 * y1 + y2;
+  if (!denom) return k;
+  let delta = (0.5 * (y0 - y2)) / denom;
+  if (Math.abs(delta) > 0.5) delta = 0;
+  return k + delta;
 }
 
 /** Pick the most plausible BPM in 70–180 by folding octaves. */
