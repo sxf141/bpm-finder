@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · registry 的原生页面组件（如 TempoPage 服务 /accuracy/）不自动渲染 content.faq：往这类页面的 JSON 加 FAQ 时必须同时给组件加 <FaqList faq={content.faq ?? []}/>，否则 FAQ 只进 JSON-LD/llms-full.txt 不上页面；FaqList 空数组返回 null，对无 faq 的页面（如 /tap-tempo/）安全。 — why: 本 run 给 accuracy.json 加 FAQ 时发现 TempoPage 不渲染 faq，需代码改动才生效；PageRenderer/PricingPage/HomePage 已自带 faq 渲染。 (from run_c51d6e68-83d)
 - 2026-12-09 · 工具首屏多时刻（ready/working/done/error）必须互斥显示：草稿里只写 display:block 规则、漏写隐藏规则，会让导出/复制按钮在输入前就出现，被判 tool-states:empty-state 阻断。 — why: BPM Finder 首屏 1440 渲染实测：CSS 只写各时刻的显示规则，非当前时刻内容全部叠出，触发两条阻断。visual_recipe 的 .tool .state-* 互斥写法是正确模板。 (from run_f72909bb-d6f-design)

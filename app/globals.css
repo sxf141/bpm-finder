@@ -67,6 +67,9 @@
 
 /* The tool sits in one bounded card of its own. */
 .tool-wrap{margin:24px 0 56px}
+/* The tool panel itself is the card: visible fill and edge at every width,
+   so its controls read as one region (same tokens as the recipe's .tool). */
+.bkd{background:var(--surface);border:1px solid var(--edge-dim);border-radius:var(--radius);padding:clamp(16px,3vw,28px)}
 
 /* Section lists and steps. */
 .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px;counter-reset:step}

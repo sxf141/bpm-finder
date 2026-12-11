@@ -12,6 +12,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        跳到正文
+      </a>
       <SiteHeader config={config} />
       <main id="main">
         <PageHead content={content} />
