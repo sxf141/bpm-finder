@@ -42,7 +42,7 @@
       "copyContractRef": "copy:9560e25b1349c6fa6478d63bbecf0508c53a08770c9ce66cb2c2314b19dcdc39",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
@@ -233,7 +233,7 @@
       "canonical": "/accuracy/",
       "navLabel": "BPM 检测精度指南",
       "indexPolicy": "index",
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -1313,6 +1313,7 @@
     }
   ],
   "footerNote": "本站为独立站点，由站长个人运营，与页面提到的任何音乐品牌或竞品无隶属关系。检测结果为算法估计，置信度低于 0.7 的结果请手动打拍核对后再使用。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
