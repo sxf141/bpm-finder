@@ -10,6 +10,6 @@ export default function TempoPage({route,content,config}: NativeRouteProps) {
     <Section title={content.h1} level={1} lead={content.heroText}>{route.contentKey === 'tap-tempo' ? <TapPad/> : null}</Section>
     {content.sections?.map(s => <Section key={s.id} id={s.id} title={s.title}><Paragraphs text={s.body ?? ''}/></Section>)}
     <FaqList faq={content.faq ?? []}/>
-    <div className="ss-container"><p>内容更新：<time dateTime={route.lastModified}>{route.lastModified}</time></p></div>
+    <div className="ss-lines"><p>内容更新：<time dateTime={route.lastModified}>{route.lastModified}</time></p></div>
   </main><SiteFooter config={config}/></>;
 }
