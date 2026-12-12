@@ -2,7 +2,7 @@
 
 import { track } from "@/lib/shipsite-events";
 import { tempoFromPeriod } from "@/lib/tempo";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tpl } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -300,6 +300,15 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const startRef = useRef(0);
 
+  // Consume the attempt only after React commits its first successful card.
+  const pendingResult = useRef<string | null>(null);
+  useEffect(() => {
+    const attempt_id = pendingResult.current;
+    if (!attempt_id || !results.some(r => r.ok && r.analysis)) return;
+    pendingResult.current = null;
+    track("task_complete", {attempt_id, tool: "bpm-key-detector", funnel_step: "result"});
+  }, [results]);
+
   const pick = useCallback((list: FileList | null) => {
     if (list && list.length) setFiles(Array.from(list));
   }, []);
@@ -313,7 +322,8 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
   const run = useCallback(async () => {
     if (!files.length || state === "working") return;
     const attempt_id = crypto.randomUUID();
-    track("task_start", {attempt_id, tool: "bpm-key-detector", files: files.length});
+    pendingResult.current = attempt_id;
+    track("task_start", {attempt_id, tool: "bpm-key-detector", funnel_step: "tool_start"});
     setState("working");
     setProgress(0);
     setResults([]);
@@ -337,7 +347,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
     setElapsed(tpl(s.elapsed, { s: secs }));
     setStage("");
     const completed = out.filter(r => r.ok).length;
-    if (completed) track("task_complete", {attempt_id, tool: "bpm-key-detector", files: completed});
+    if (!completed) pendingResult.current = null;
     setState(completed ? "success" : "error");
   }, [files, state, s]);
 
@@ -381,6 +391,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
   };
 
   const reset = () => {
+    pendingResult.current = null;
     setFiles([]);
     setResults([]);
     setProgress(0);
