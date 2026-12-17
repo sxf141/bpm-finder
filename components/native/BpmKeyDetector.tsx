@@ -421,7 +421,7 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
   );
 
   return (
-    <div className="bkd" data-state={state === "ready" ? "idle" : state} id="tool" data-capability="bpm-key-detector" data-operation="tool-spec">
+    <div className="bkd ss-tool" data-state={state === "ready" ? "idle" : state} id="tool" data-capability="bpm-key-detector" data-operation="tool-spec">
       <div
         className={`dropzone${dragOver ? " is-over" : ""}`}
         onClick={() => inputRef.current?.click()}
@@ -466,10 +466,10 @@ export default function BpmKeyDetector({ strings: s }: { strings: UiStrings }) {
           ))}
         </ul>
       )}
-      <div className="bkd-actions">
+      <div className="bkd-actions ss-action">
         <button
           type="button"
-          className="btn btn-primary bkd-primary"
+          className="btn btn-primary bkd-primary ss-primary"
           aria-disabled={files.length === 0 || state === "working"}
           data-primary-action
           data-jtbd-action
