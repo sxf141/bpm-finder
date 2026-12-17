@@ -2,7 +2,7 @@ import { Section, Closing, HeroTool, Faq } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import BpmKeyDetector from "./BpmKeyDetector";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { Md, Paragraphs } from "./Copy";
+import { Md, Paragraphs, TableBlock } from "./Copy";
 import type { NativeRouteProps } from "./registry";
 
 /** The home page: the tool first, then the sections in the approved order, then the FAQ. */
@@ -26,7 +26,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
         {sections.map((sec) => (
           <Section key={sec.id} id={sec.id} title={sec.title}>
-            {sec.body ? <Paragraphs text={sec.body} /> : null}
+            {sec.table && sec.body ? (
+              <div className="ss-switcher">
+                <div className="ss-flow"><Paragraphs text={sec.body} /></div>
+                <TableBlock table={sec.table} />
+              </div>
+            ) : sec.body ? <Paragraphs text={sec.body} /> : sec.table ? <TableBlock table={sec.table} /> : null}
             {sec.steps?.length ? (
               <div className="ss-scroll">
                 <table aria-labelledby={`${sec.id}-title`}>
@@ -52,38 +57,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   </li>
                 ))}
               </ul>
-            ) : null}
-            {sec.table ? (
-              <figure className="table-figure">
-                {sec.table.lastCheckedAt ? (
-                  <figcaption className="quiet">
-                    数据核对于 <time dateTime={String(sec.table.lastCheckedAt).slice(0, 10)}>{String(sec.table.lastCheckedAt).slice(0, 10)}</time>
-                  </figcaption>
-                ) : null}
-                <div className="table-scroll">
-                  <table>
-                    {sec.table.caption ? <caption>{sec.table.caption}</caption> : null}
-                    {sec.table.columns?.length ? (
-                      <thead>
-                        <tr>
-                          {sec.table.columns.map((c) => (
-                            <th key={c} scope="col">
-                              {c}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                    ) : null}
-                    <tbody>
-                      {(sec.table.rows ?? []).map((row, ri) => (
-                        <tr key={ri}>
-                          {row.cells.map((cell, ci) => (ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}>{cell}</td>))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </figure>
             ) : null}
           </Section>
         ))}
