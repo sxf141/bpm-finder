@@ -96,5 +96,6 @@
 .faq-item dt{font-weight:700}
 .faq-item dd{margin:8px 0 0;color:var(--text-quiet)}
 
-/* Reading measure for body copy inside sections. */
-.ss-section p{max-width:var(--measure)}
+/* Heroes sharing section spacing retain the hero type scale and reading measure. */
+.ss-section.ss-hero h1{font-size:var(--step-3)}
+.ss-section:where(:not(.ss-hero)) p{max-width:var(--measure)}
