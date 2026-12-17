@@ -18,7 +18,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       </a>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="tool-section" title={content.h1} intro={<Md text={content.heroText ?? ""} />}>
+        <HeroTool id="tool-section" className="ss-section" title={content.h1} intro={<Md text={content.heroText ?? ""} />}>
           <div role="group" aria-label={s.toolLabel}>
             <BpmKeyDetector strings={s} />
           </div>
