@@ -1,3 +1,21 @@
+// Runtimes without a native rate-limit binding use the same 120/minute
+// budget per isolate. Bound memory and reject new keys when full.
+const windows = new Map();
+function localLimit(key) {
+  const now = Date.now();
+  for (const [id, bucket] of windows) {
+    if (bucket.until > now) break;
+    windows.delete(id);
+  }
+  let bucket = windows.get(key);
+  if (!bucket) {
+    if (windows.size >= 4096) return false;
+    bucket = { until: now + 60000, count: 0 };
+    windows.set(key, bucket);
+  }
+  return ++bucket.count <= 120;
+}
+
 export async function collectEvent(request, env) {
   const reject = status => Response.json({error:'invalid_event'}, {status});
   if (request.method !== 'POST') return reject(405);
@@ -6,7 +24,8 @@ export async function collectEvent(request, env) {
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reject(415);
   if (Number(request.headers.get('content-length')) > 4096) return reject(413);
   const visitor = request.headers.get('x-shipsite-qa-visit') || request.headers.get('CF-Connecting-IP') || 'unknown';
-  if (!(await env.EVENT_LIMIT.limit({key: visitor})).success) return Response.json({error:'rate_limited'}, {status:429});
+  const allowed = env.EVENT_LIMIT ? (await env.EVENT_LIMIT.limit({key: visitor})).success : localLimit(visitor);
+  if (!allowed) return Response.json({error:'rate_limited'}, {status:429});
   const reader = request.body?.getReader();
   if (!reader) return reject(400);
   const decoder = new TextDecoder();
