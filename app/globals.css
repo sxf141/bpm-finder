@@ -73,8 +73,8 @@
 
 /* Section lists and steps. */
 .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px;counter-reset:step}
-.steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline}
-.steps li::before{content:counter(step);font-family:'Big Shoulders Display','Noto Sans SC',sans-serif;font-weight:700;font-size:24px;color:var(--accent)}
+.steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:baseline}
+.steps li::before{line-height:1;content:counter(step);font-family:'Big Shoulders Display','Noto Sans SC',sans-serif;font-weight:700;font-size:24px;color:var(--accent)}
 .step-title{font-weight:700;display:block}
 .step-body{color:var(--text-quiet)}
 .steps .step-body{grid-column:2;min-width:0}
@@ -98,7 +98,6 @@
 
 /* Heroes sharing section spacing retain the hero type scale and reading measure. */
 .ss-section.ss-hero h1{font-size:var(--step-3)}
-.ss-section:where(:not(.ss-hero)) p{max-width:var(--measure)}
 
 .scene-photo {
   aspect-ratio: 1;

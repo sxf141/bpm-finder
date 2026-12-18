@@ -106,7 +106,7 @@ type Table = {
   lastCheckedAt?: string;
 };
 
-export function TableBlock({ table }: { table: Table }) {
+export function TableBlock({ table, compact }: { table: Table; compact?: boolean }) {
   return (
     <figure className="table-figure">
       {table.lastCheckedAt ? (
@@ -114,7 +114,7 @@ export function TableBlock({ table }: { table: Table }) {
           数据核对于 <time dateTime={String(table.lastCheckedAt).slice(0, 10)}>{String(table.lastCheckedAt).slice(0, 10)}</time>
         </figcaption>
       ) : null}
-      <div className="table-scroll">
+      <div className={compact ? "ss-scroll" : "table-scroll"}>
         <table>
           {table.caption ? <caption>{table.caption}</caption> : null}
           {table.columns?.length ? (
