@@ -22,7 +22,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         {plans ? (
           <Section id={plans.id} title={plans.title}>
             {plans.body ? <Paragraphs text={plans.body} /> : null}
-            <ul className="plan-cards">
+            <div className="ss-sidebar scene-pair" data-direction="rtl">
+              <div><img className="scene-photo" src="/images/pricing-crate.png" alt="" width="224" height="224" /></div>
+              <ul className="plan-cards">
               {(plans.items ?? []).map((p) => (
                 <li key={p.title} className="plan-card">
                   <span className="plan-name">{p.title}</span>
@@ -31,7 +33,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   </span>
                 </li>
               ))}
-            </ul>
+              </ul>
+            </div>
           </Section>
         ) : null}
 
