@@ -7,8 +7,10 @@ import type { NativeRouteProps } from "./registry";
 
 /** The home page: the tool first, then the sections in the approved order, then the FAQ. */
 export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const homeConfig = { ...config, brandName: "BPM Finder" };
   const s = uiStringsFor(config.language ?? "zh-CN");
   const sections = content.sections ?? [];
+  const start = sections.find(sec => sec.id === "start");
   const faq = content.faq ?? [];
 
   return (
@@ -16,7 +18,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <a className="skip-link" href="#tool">
         跳到工具
       </a>
-      <SiteHeader config={config} />
+      <SiteHeader config={homeConfig} />
       <main id="main">
         <HeroTool id="tool-section" className="ss-section" title={content.h1} intro={<Md text={content.heroText ?? ""} />}>
           <div className="ss-sidebar scene-pair" data-direction="rtl">
@@ -27,7 +29,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
         </HeroTool>
 
-        {sections.map((sec) => (
+        {sections.filter(sec => sec !== start).map((sec) => (
           <Section key={sec.id} id={sec.id} title={sec.title}>
             {sec.id === "use-cases" && (
               <div><img className="scene-photo" src="/images/studio-desk.png" alt="" loading="lazy" width="640" height="180" /></div>
@@ -72,8 +74,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         {/* The page ends back at the tool. */}
         <Closing
           id="cta"
-          title="把歌拖进来，现在就测"
-          line="拖入 mp3、wav 或 flac，几秒内看到 BPM、调性和置信度；文件不上传。"
+          title={<span id="start">{start?.title}</span>}
+          line={start?.body}
           action={
             <a className="btn btn-primary" href="#tool">
               拖入文件，开始测 BPM
@@ -81,7 +83,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           }
         />
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={homeConfig} />
     </>
   );
 }
