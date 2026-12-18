@@ -33,18 +33,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </div>
             ) : sec.body ? <Paragraphs text={sec.body} /> : sec.table ? <TableBlock table={sec.table} /> : null}
             {sec.steps?.length ? (
-              <div className="ss-scroll">
-                <table aria-labelledby={`${sec.id}-title`}>
-                  <tbody>
-                    {sec.steps.map((st, i) => (
-                      <tr key={st.title ?? i}>
-                        <th scope="row">{i + 1}. {st.title}</th>
-                        <td><Md text={st.body ?? ""} /></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ol className="steps">
+                {sec.steps.map((st, i) => (
+                  <li key={st.title ?? i}>
+                    <span className="step-title">{st.title}</span>
+                    <span className="step-body"><Md text={st.body ?? ""} /></span>
+                  </li>
+                ))}
+              </ol>
             ) : null}
             {sec.items?.length ? (
               <ul className="points">
