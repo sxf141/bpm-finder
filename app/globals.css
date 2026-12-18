@@ -99,3 +99,13 @@
 /* Heroes sharing section spacing retain the hero type scale and reading measure. */
 .ss-section.ss-hero h1{font-size:var(--step-3)}
 .ss-section:where(:not(.ss-hero)) p{max-width:var(--measure)}
+
+.scene-photo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-panel);
+  filter: saturate(.6) brightness(.55);
+}
+.scene-photo[width="640"] { aspect-ratio: 640 / 180; }
+.scene-photo[width="280"] { aspect-ratio: 280 / 320; }
+.scene-pair { flex-wrap: wrap-reverse; }

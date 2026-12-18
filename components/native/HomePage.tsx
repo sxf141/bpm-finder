@@ -19,13 +19,19 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool-section" className="ss-section" title={content.h1} intro={<Md text={content.heroText ?? ""} />}>
-          <div role="group" aria-label={s.toolLabel}>
-            <BpmKeyDetector strings={s} />
+          <div className="ss-sidebar scene-pair" data-direction="rtl">
+            <div><img className="scene-photo" src="/images/hero-booth.png" alt="" width="280" height="320" /></div>
+            <div role="group" aria-label={s.toolLabel}>
+              <BpmKeyDetector strings={s} />
+            </div>
           </div>
         </HeroTool>
 
         {sections.map((sec) => (
           <Section key={sec.id} id={sec.id} title={sec.title}>
+            {sec.id === "use-cases" && (
+              <div><img className="scene-photo" src="/images/studio-desk.png" alt="" loading="lazy" width="640" height="180" /></div>
+            )}
             {sec.table && sec.body ? (
               <div className="ss-switcher">
                 <div className="ss-flow"><Paragraphs text={sec.body} /></div>
